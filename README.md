@@ -14,6 +14,10 @@ It also fits the [Vaultscape plugin](https://github.com/Ruuuuuubi/vaultscape), w
 
 ## Install
 
+From Obsidian: **Settings > Appearance > Themes > Manage**, then search for "Vaultscape". If it is not in the list yet, install it by hand.
+
+By hand:
+
 1. On this page, select **Code > Download ZIP**, and extract the file.
 2. In Obsidian, open **Settings > Appearance**. Select the folder icon next to **Themes**. The themes folder of your vault opens.
 3. Make a folder with the name `Vaultscape` there. Copy `theme.css` and `manifest.json` into it.
@@ -25,8 +29,8 @@ To update the theme, replace the two files with the new ones.
 
 There are two ways. Use one of them:
 
-- The Vaultscape plugin: **Settings > Vaultscape > Theme**.
-- The Style Settings plugin: **Vaultscape theme**.
+- With the Vaultscape plugin: **Settings > Vaultscape > Theme**.
+- Without it: the Style Settings plugin, under **Vaultscape theme**.
 
 | Part | What you can change |
 |---|---|

@@ -1058,7 +1058,8 @@ body.vaultscape-on.vs-veil-card .cm-sizer {
 
 /* Full note pane tint - uniform veil across entire note viewport */
 body.vaultscape-on.vs-veil-pane .workspace-split.mod-root .view-content {
-    background-color: var(--vs-veil-bg) !important;
+    /* An image, because the plugin keeps the background colour transparent. */
+    background-image: linear-gradient(var(--vs-veil-bg), var(--vs-veil-bg));
     backdrop-filter: blur(var(--vs-veil-blur));
 }
 
@@ -1941,18 +1942,12 @@ button.mod-cta:active {
 }
 
 /* Notebook Navigator */
-.nn-list-pane,
-.nn-navigation-pane {
-    background-color: transparent !important;
+body .notebook-navigator .nn-list-pane,
+body .notebook-navigator .nn-navigation-pane {
+    background-color: transparent;
 }
 .nn-list-pane {
     border-left: 1px solid var(--background-modifier-border);
-}
-.nn-file-item.nn-selected,
-.nn-folder-item.nn-selected {
-    background-color: color-mix(in srgb, var(--vs-accent) 13%, transparent) !important;
-    border-radius: 7px;
-    font-weight: 500;
 }
 .nn-count,
 .nn-tag {
@@ -2359,8 +2354,7 @@ body.vs-size-labels:not(.is-mobile)::after {
     opacity: min(1, max(var(--vs-font-now) - var(--vs-font-lag), var(--vs-font-lag) - var(--vs-font-now)));
 }
 
-/* A small calendar for the Calendar plugin. The plugin sets its own sizes, so
-   these rules need !important. */
+/* A small calendar for the Calendar plugin. */
 body {
     --vs-calendar-zoom: 1;
 }
@@ -2368,19 +2362,19 @@ body.vs-calendar-small #calendar-container {
     padding: 0 6px;
 }
 body.vs-calendar-small #calendar-container .calendar {
-    font-size: calc(1.2em * var(--vs-calendar-zoom)) !important;
+    font-size: calc(1.2em * var(--vs-calendar-zoom));
     border-collapse: collapse;
 }
 body.vs-calendar-small #calendar-container .nav {
-    margin: 0 0 2px !important;
-    padding: 0 8px !important;
+    margin: 0 0 2px;
+    padding: 0 8px;
 }
 body.vs-calendar-small #calendar-container :is(.month, .year) {
-    font-size: 0.8em !important;
+    font-size: 0.8em;
     line-height: 1;
 }
 body.vs-calendar-small #calendar-container .reset-button {
-    padding: 0 !important;
+    padding: 0;
     line-height: 1;
 }
 body.vs-calendar-small #calendar-container .nav svg {
@@ -2388,11 +2382,11 @@ body.vs-calendar-small #calendar-container .nav svg {
     height: calc(8px * var(--vs-calendar-zoom));
 }
 body.vs-calendar-small #calendar-container :is(th, .day, .week-num) {
-    padding: 0 !important;
-    font-size: 0.7em !important;
+    padding: 0;
+    font-size: 0.7em;
 }
 body.vs-calendar-small #calendar-container td {
-    padding: 1px 0 !important;
+    padding: 1px 0;
     line-height: 1.2;
 }
 body.vs-calendar-small #calendar-container :is(svg.dot, svg.hollow) {
@@ -2406,11 +2400,12 @@ body.vs-phone-panel-wide.is-phone {
     --mobile-sidebar-max-width: 100vw;
 }
 
-/* Wide charts (Mermaid) become as wide as the text, not wider. */
+/* Wide charts (Mermaid) become as wide as the text, not wider. Mermaid writes
+   the width into the chart itself, so this rule needs priority. */
 .markdown-rendered .mermaid svg,
 .markdown-source-view .mermaid svg {
     max-width: 100% !important;
-    height: auto !important;
+    height: auto;
 }
 
 /* A row of links at the top of a note:  > [!nav]  with links below it. */
@@ -2465,20 +2460,18 @@ body.vs-phone-panel-wide.is-phone {
     display: none;
 }
 
-/* Clean print / PDF export */
+/* Clean print / PDF export. :not(#vs-screen) makes these rules stronger than
+   the rules for the screen. */
 @media print {
-    body,
-    .markdown-preview-view {
-        background: #ffffff !important;
-        color: #111111 !important;
+    body:not(#vs-screen),
+    body:not(#vs-screen) .markdown-preview-view {
+        background: #ffffff;
+        color: #111111;
     }
-    .callout,
-    .markdown-rendered table,
-    .markdown-rendered pre,
-    .metadata-container {
-        background: #f7f7f7 !important;
-        backdrop-filter: none !important;
-        box-shadow: none !important;
-        border-color: #d0d0d0 !important;
+    body:not(#vs-screen) :is(.callout, .markdown-rendered table, .markdown-rendered pre, .metadata-container) {
+        background: #f7f7f7;
+        backdrop-filter: none;
+        box-shadow: none;
+        border-color: #d0d0d0;
     }
 }
