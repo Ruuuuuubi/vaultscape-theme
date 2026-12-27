@@ -2165,8 +2165,8 @@ body.vs-side-buttons-bottom:not(.is-mobile) .status-bar {
 }
 
 /* One title: the file name goes away when the note has its own heading 1. */
-body.vs-one-title .markdown-reading-view:has(.el-h1) .inline-title,
-body.vs-one-title .markdown-source-view.is-live-preview:has(.cm-line.HyperMD-header-1) .inline-title {
+body.vs-one-title .markdown-preview-sizer:has(> .el-h1) .inline-title,
+body.vs-one-title .is-live-preview .cm-sizer:has(> .cm-contentContainer > .cm-content > .HyperMD-header-1) > .inline-title {
     display: none;
 }
 body.vs-one-title .markdown-source-view.is-live-preview .cm-content > div:first-child + .cm-line.HyperMD-header-1 {
@@ -2264,7 +2264,7 @@ body.vs-graph-buttons-hover:not(.is-mobile) .spherical-graph-view > .spherical-g
     bottom: 0;
 }
 body.vs-graph-buttons-hover:not(.is-mobile) .spherical-graph-view:hover > :is(.spherical-graph-toolbar, .spherical-graph-status-rail),
-body.vs-graph-buttons-hover:not(.is-mobile) .spherical-graph-view > :is(.spherical-graph-toolbar, .spherical-graph-status-rail):is(:focus-within, :has(details[open])) {
+body.vs-graph-buttons-hover:not(.is-mobile) .spherical-graph-view > :is(.spherical-graph-toolbar, .spherical-graph-status-rail):focus-within {
     opacity: 1;
     pointer-events: auto;
     transition-delay: 0s;
@@ -2417,13 +2417,21 @@ body.vs-phone-panel-wide.is-phone {
     padding: 0;
     margin: 0 0 12px;
 }
+/* The links can also stand on the first line. Text without a link has no size
+   there, so the name of the callout does not show. */
 .callout[data-callout="nav"] .callout-title {
-    display: none;
-}
-/* The links can also stand on the first line. */
-.callout[data-callout="nav"] .callout-title:has(a) {
-    display: flex;
     padding: 0;
+    gap: 0;
+}
+.callout[data-callout="nav"] .callout-title-inner {
+    font-size: 0;
+    line-height: 0;
+}
+.callout[data-callout="nav"] .callout-title-inner a {
+    display: inline-block;
+    margin-right: 14px;
+    line-height: 1.4;
+    font-size: var(--font-ui-smaller);
 }
 .callout[data-callout="nav"] .callout-icon {
     display: none;
