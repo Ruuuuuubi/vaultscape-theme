@@ -40,9 +40,10 @@ There are two ways. Use one of them:
 | Text and headings | The letters, the colours of the headings, checkboxes and the width of the text |
 | The window | Space in tables, the status bar and the icons of the side panels |
 
-Under **Buttons and small helpers** there are more switches. All of them are off at first:
+Under **Buttons and small helpers** there are more switches. All of them are on at first, and you can switch off each one:
 
-- **Side panel buttons at the bottom.** The right one goes to the lower right corner.
+- **Tabs above the cards.** Off: the tabs stand inside the card.
+- **Side panel buttons at the bottom.** In the two lower corners.
 - **One title in a note.** Hides the file name when the note starts with its own heading 1.
 - **Less space above the title.** On a computer.
 - **Small properties.** More of them fit, also in the side panel.

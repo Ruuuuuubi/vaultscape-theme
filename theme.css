@@ -312,14 +312,14 @@ settings:
         title: Icon bar
         type: class-select
         allowEmpty: false
-        default: vs-ribbon-dock
+        default: vs-ribbon-bar
         options:
-            -
-                label: Bottom, in a box
-                value: vs-ribbon-dock
             -
                 label: Bottom, no box
                 value: vs-ribbon-bar
+            -
+                label: Bottom, in a box
+                value: vs-ribbon-dock
             -
                 label: At the left
                 value: vs-ribbon-left
@@ -327,9 +327,9 @@ settings:
         id: vs-ribbon-zoom
         title: Icon size
         type: variable-number-slider
-        default: 1.15
+        default: 1.5
         min: 0.9
-        max: 1.6
+        max: 2
         step: 0.05
     -
         id: vs-typography-heading
@@ -489,49 +489,144 @@ settings:
         level: 2
         collapsed: true
     -
-        id: vs-side-buttons-bottom
+        id: vs-tabs-above-choice
+        title: Tabs above the cards
+        description: 'The tabs stand outside the card of the note.'
+        type: class-select
+        allowEmpty: false
+        default: vs-tabs-above
+        options:
+            -
+                label: 'On'
+                value: vs-tabs-above
+            -
+                label: 'Off'
+                value: vs-tabs-above-off
+    -
+        id: vs-side-buttons-bottom-choice
         title: Side panel buttons at the bottom
         description: 'The right one goes to the lower right corner.'
-        type: class-toggle
+        type: class-select
+        allowEmpty: false
+        default: vs-side-buttons-bottom
+        options:
+            -
+                label: 'On'
+                value: vs-side-buttons-bottom
+            -
+                label: 'Off'
+                value: vs-side-buttons-bottom-off
     -
-        id: vs-one-title
+        id: vs-one-title-choice
         title: One title in a note
         description: 'Hides the file name when the note starts with its own heading 1.'
-        type: class-toggle
+        type: class-select
+        allowEmpty: false
+        default: vs-one-title
+        options:
+            -
+                label: 'On'
+                value: vs-one-title
+            -
+                label: 'Off'
+                value: vs-one-title-off
     -
-        id: vs-title-high
+        id: vs-title-high-choice
         title: Less space above the title
         description: 'On a computer.'
-        type: class-toggle
+        type: class-select
+        allowEmpty: false
+        default: vs-title-high
+        options:
+            -
+                label: 'On'
+                value: vs-title-high
+            -
+                label: 'Off'
+                value: vs-title-high-off
     -
-        id: vs-props-small
+        id: vs-props-small-choice
         title: Small properties
         description: 'More of them fit, also in the side panel.'
-        type: class-toggle
+        type: class-select
+        allowEmpty: false
+        default: vs-props-small
+        options:
+            -
+                label: 'On'
+                value: vs-props-small
+            -
+                label: 'Off'
+                value: vs-props-small-off
     -
-        id: vs-lists-narrow
+        id: vs-lists-narrow-choice
         title: Less space beside file lists
         description: 'For the file list and the Notebook Navigator plugin.'
-        type: class-toggle
+        type: class-select
+        allowEmpty: false
+        default: vs-lists-narrow
+        options:
+            -
+                label: 'On'
+                value: vs-lists-narrow
+            -
+                label: 'Off'
+                value: vs-lists-narrow-off
     -
-        id: vs-graph-buttons-hover
+        id: vs-graph-buttons-hover-choice
         title: Hide the buttons of the graph
         description: 'They show when the mouse is there.'
-        type: class-toggle
+        type: class-select
+        allowEmpty: false
+        default: vs-graph-buttons-hover
+        options:
+            -
+                label: 'On'
+                value: vs-graph-buttons-hover
+            -
+                label: 'Off'
+                value: vs-graph-buttons-hover-off
     -
-        id: vs-size-labels
+        id: vs-size-labels-choice
         title: Show sizes while you change them
         description: 'The width of a side panel, the height of a pane and the text size.'
-        type: class-toggle
+        type: class-select
+        allowEmpty: false
+        default: vs-size-labels
+        options:
+            -
+                label: 'On'
+                value: vs-size-labels
+            -
+                label: 'Off'
+                value: vs-size-labels-off
     -
-        id: vs-calendar-small
+        id: vs-calendar-small-choice
         title: Small calendar
         description: 'For the Calendar plugin.'
-        type: class-toggle
+        type: class-select
+        allowEmpty: false
+        default: vs-calendar-small
+        options:
+            -
+                label: 'On'
+                value: vs-calendar-small
+            -
+                label: 'Off'
+                value: vs-calendar-small-off
     -
-        id: vs-phone-panel-wide
+        id: vs-phone-panel-wide-choice
         title: Side panel as wide as the phone
-        type: class-toggle
+        type: class-select
+        allowEmpty: false
+        default: vs-phone-panel-wide
+        options:
+            -
+                label: 'On'
+                value: vs-phone-panel-wide
+            -
+                label: 'Off'
+                value: vs-phone-panel-wide-off
     -
         id: vs-calendar-zoom
         title: Size of the small calendar
@@ -560,7 +655,7 @@ settings:
     --vs-sidebar-darken: 22%;
     --vs-sidebar-opacity: 0.88;
     --vs-card-opacity: 0.76;
-    --vs-ribbon-zoom: 1.15;
+    --vs-ribbon-zoom: 1.5;
     --vs-line-width: 760px;
 
     /* Movement */
@@ -772,6 +867,27 @@ body.vs-use-custom-accent {
     --vs-bg-base: var(--vs-custom-bg);
     --vs-void-base: var(--vs-custom-void);
     --vs-text-base: var(--vs-custom-text);
+}
+
+/* Your own colour of the side panels, of the text and of the headings. The
+   Vaultscape plugin sets them. Without them, nothing changes here. */
+body.vs-own-side {
+    --background-secondary: var(--vs-own-side);
+    --background-secondary-alt: color-mix(in srgb, var(--vs-own-side), var(--vs-text-base) 5%);
+}
+body.vs-own-text {
+    --text-normal: var(--vs-own-text);
+    --text-muted: color-mix(in srgb, var(--vs-own-text) 72%, var(--vs-bg-base));
+    --text-faint: color-mix(in srgb, var(--vs-own-text) 48%, var(--vs-bg-base));
+}
+body.vs-own-head {
+    --vs-h1-color: color-mix(in srgb, var(--vs-own-head) 30%, var(--text-normal));
+    --vs-h2-color: var(--vs-own-head);
+    --vs-h3-color: color-mix(in srgb, var(--vs-own-head) 74%, var(--text-normal));
+    --vs-h4-color: color-mix(in srgb, var(--vs-own-head) 56%, var(--text-normal));
+    --vs-h5-color: color-mix(in srgb, var(--vs-own-head) 42%, var(--text-normal));
+    --vs-bold-color: color-mix(in srgb, var(--vs-own-head) 80%, var(--text-normal));
+    --vs-italic-color: color-mix(in srgb, var(--vs-own-head) 60%, var(--text-normal));
 }
 
 /* Dark Text Contrast Boosters */
@@ -993,6 +1109,12 @@ body.vs-accent-text-white {
     --text-on-accent: #ffffff;
 }
 
+/* The edge and the shadow of each card */
+body {
+    --vs-card-edge: var(--background-modifier-border);
+    --vs-card-fx: var(--vs-card-shadow), var(--vs-specular);
+}
+
 /* Border prominence modifiers */
 body.vs-border-crisp.theme-dark {
     --background-modifier-border: rgba(255, 255, 255, 0.17);
@@ -1010,19 +1132,13 @@ body.vs-border-elevation {
     --background-modifier-border: transparent;
     --background-modifier-border-hover: color-mix(in srgb, var(--vs-border-mix) 12%, transparent);
     --vs-active-ring: transparent;
-}
-body.vs-border-elevation .workspace-split.mod-root,
-body.vs-border-elevation .workspace-split.mod-left-split .workspace-tabs,
-body.vs-border-elevation .workspace-split.mod-right-split .workspace-tabs {
-    border-color: transparent;
+    --vs-card-edge: transparent;
 }
 
 /* A light edge round each card, with a small soft glow. */
-body.vs-border-glow:not(.is-mobile):not(.vs-cards-off) .workspace-split.mod-root,
-body.vs-border-glow:not(.is-mobile):not(.vs-cards-off) .workspace-split.mod-left-split .workspace-tabs,
-body.vs-border-glow:not(.is-mobile):not(.vs-cards-off) .workspace-split.mod-right-split .workspace-tabs {
-    border-color: color-mix(in srgb, var(--text-normal) 58%, transparent);
-    box-shadow: 0 0 3px 1px color-mix(in srgb, var(--text-normal) 18%, transparent);
+body.vs-border-glow {
+    --vs-card-edge: color-mix(in srgb, var(--text-normal) 58%, transparent);
+    --vs-card-fx: 0 0 3px 1px color-mix(in srgb, var(--text-normal) 18%, transparent);
 }
 
 /* Letters */
@@ -1076,42 +1192,54 @@ body.vs-glass-solid {
    Works smoothly in both Reading View and Live Preview / Source Mode!
    ============================================================================ */
 
-/* Default: Feathered reading cushion - 4-edge soft dissolve + subtle feathered blur behind text column */
-body.vaultscape-on:not(.vs-veil-card):not(.vs-veil-pane):not(.vs-veil-off) .markdown-preview-sizer,
-body.vaultscape-on:not(.vs-veil-card):not(.vs-veil-pane):not(.vs-veil-off) .cm-sizer {
+/* The shade lies behind the text and is wider than the text. The text has the
+   same place for each kind of shade, also when the shade is off. */
+body {
+    --vs-veil-out: 24px;
+}
+.is-mobile {
+    --vs-veil-out: 12px;
+}
+.wide-page,
+.dashboard,
+.wide {
+    --vs-veil-out: 9px;
+}
+.no-padding {
+    --vs-veil-out: 3px;
+}
+body.vaultscape-on :is(.markdown-preview-sizer, .cm-sizer) {
     position: relative;
     z-index: 1;
-    padding: 14px 28px 20px;
+    padding-top: 12px;
+    padding-bottom: 20px;
 }
-body.vaultscape-on:not(.vs-veil-card):not(.vs-veil-pane):not(.vs-veil-off) .markdown-preview-sizer::before,
-body.vaultscape-on:not(.vs-veil-card):not(.vs-veil-pane):not(.vs-veil-off) .cm-sizer::before {
+body.vaultscape-on:not(.vs-veil-pane):not(.vs-veil-off) :is(.markdown-preview-sizer, .cm-sizer)::before {
     content: "";
     position: absolute;
-    inset: -14px -22px -18px -22px;
+    inset: 0 calc(-1 * var(--vs-veil-out));
     z-index: -1;
     pointer-events: none;
     border-radius: var(--vs-card-radius);
     background-color: var(--vs-veil-bg);
     backdrop-filter: blur(var(--vs-veil-blur));
+}
+
+/* Soft edges (default) */
+body.vaultscape-on:not(.vs-veil-card):not(.vs-veil-pane):not(.vs-veil-off) :is(.markdown-preview-sizer, .cm-sizer)::before {
     -webkit-mask-image:
-        linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%),
-        linear-gradient(180deg, transparent 0%, #000 28px, #000 calc(100% - 28px), transparent 100%);
+        linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%),
+        linear-gradient(180deg, transparent 0%, #000 24px, #000 calc(100% - 28px), transparent 100%);
     -webkit-mask-composite: source-in;
     mask-image:
-        linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%),
-        linear-gradient(180deg, transparent 0%, #000 28px, #000 calc(100% - 28px), transparent 100%);
+        linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%),
+        linear-gradient(180deg, transparent 0%, #000 24px, #000 calc(100% - 28px), transparent 100%);
     mask-composite: intersect;
 }
 
-/* Frosted reading card - crisp rounded floating sheet around prose */
-body.vaultscape-on.vs-veil-card .markdown-preview-sizer,
-body.vaultscape-on.vs-veil-card .cm-sizer {
-    background-color: var(--vs-veil-bg);
+/* A card */
+body.vaultscape-on.vs-veil-card :is(.markdown-preview-sizer, .cm-sizer)::before {
     border: 1px solid var(--background-modifier-border);
-    border-radius: var(--vs-card-radius);
-    padding: 22px 30px 26px;
-    margin-top: 6px;
-    margin-bottom: 24px;
     backdrop-filter: blur(var(--vs-veil-blur)) saturate(125%);
     box-shadow: var(--vs-card-shadow), var(--vs-specular);
 }
@@ -1151,24 +1279,65 @@ body:not(.is-mobile):not(.vs-cards-off) .workspace-ribbon:is(.mod-left, .mod-pri
     margin-top: 0;
 }
 
-/* Main note card container */
-body:not(.is-mobile):not(.vs-cards-off) .workspace-split.mod-root {
+/* The cards: one for each group of tabs. The tabs stand above the card. */
+body:not(.is-mobile):not(.vs-cards-off) .workspace-split:is(.mod-root, .mod-root .workspace-split) {
     gap: var(--vs-card-gap);
+}
+body:not(.is-mobile):not(.vs-cards-off):not(.vs-tabs-above-off) .workspace-split.mod-root {
+    background-color: transparent;
+    border-radius: 0 0 var(--vs-card-radius) var(--vs-card-radius);
+    overflow: hidden;
+}
+body:not(.is-mobile):not(.vs-cards-off):not(.vs-tabs-above-off) .workspace-split:is(.mod-root, .mod-left-split, .mod-right-split) .workspace-tab-container {
+    border: 1px solid var(--vs-card-edge);
+    border-radius: var(--vs-card-radius);
+    box-shadow: var(--vs-card-fx);
+    transition: border-color var(--anim-duration-fast) var(--vs-ease-out);
+}
+body:not(.is-mobile):not(.vs-cards-off):not(.vs-tabs-above-off) .workspace-split:is(.mod-root, .mod-left-split, .mod-right-split) .workspace-tabs:not(.mod-stacked) .workspace-tab-container {
+    overflow: hidden;
+}
+/* Outside the card, the colour of the window covers the picture. */
+body:not(.is-mobile):not(.vs-cards-off):not(.vs-tabs-above-off) .workspace-split.mod-root .workspace-tab-container {
+    --vs-cover: color-mix(in srgb, var(--vs-void) 86%, transparent);
     background-color: var(--background-primary);
-    border: 1px solid var(--background-modifier-border);
-    border-radius: var(--vs-card-radius);
-    box-shadow: var(--vs-card-shadow), var(--vs-specular);
-    overflow: hidden;
-    transition: border-color var(--anim-duration-moderate) var(--vs-ease-out), box-shadow var(--anim-duration-moderate) var(--vs-ease-out);
+    box-shadow: var(--vs-card-fx), 0 0 0 var(--vs-card-gap) var(--vs-cover);
+}
+body:not(.is-mobile):not(.vs-cards-off):not(.vs-tabs-above-off) .workspace-split.mod-root .workspace-tab-header-container {
+    position: relative;
+    z-index: 1;
+    background-color: color-mix(in srgb, var(--vs-void) 86%, transparent);
+}
+body:not(.is-mobile):not(.vs-cards-off):not(.vs-tabs-above-off) .workspace-split:is(.mod-left-split, .mod-right-split) .workspace-tab-container {
+    background-color: var(--vs-sidebar-surface);
+    backdrop-filter: blur(var(--vs-glass-blur));
+}
+body:not(.is-mobile):not(.vs-cards-off).vs-active-glow-on:not(.vs-tabs-above-off) .workspace-split.mod-root .workspace-tabs.mod-active .workspace-tab-container {
+    border-color: var(--vs-active-ring);
 }
 
-body:not(.is-mobile):not(.vs-cards-off) .workspace-split.mod-root .workspace-tabs {
+/* The tabs inside the card */
+body:not(.is-mobile):not(.vs-cards-off).vs-tabs-above-off .workspace-split.mod-root {
+    background-color: var(--background-primary);
+    border: 1px solid var(--vs-card-edge);
+    border-radius: var(--vs-card-radius);
+    box-shadow: var(--vs-card-fx);
+    overflow: hidden;
+}
+body:not(.is-mobile):not(.vs-cards-off).vs-tabs-above-off .workspace-split.mod-root .workspace-tabs {
     border-radius: var(--vs-card-radius);
     overflow: hidden;
 }
-
-body:not(.is-mobile):not(.vs-cards-off).vs-active-glow-on .workspace-split.mod-root .workspace-tabs.mod-active {
+body:not(.is-mobile):not(.vs-cards-off).vs-active-glow-on.vs-tabs-above-off .workspace-split.mod-root .workspace-tabs.mod-active {
     box-shadow: inset 0 0 0 1px var(--vs-active-ring);
+}
+body:not(.is-mobile):not(.vs-cards-off).vs-tabs-above-off .workspace-split:is(.mod-left-split, .mod-right-split) .workspace-tabs {
+    background-color: var(--vs-sidebar-surface);
+    border: 1px solid var(--vs-card-edge);
+    border-radius: var(--vs-card-radius);
+    box-shadow: var(--vs-card-fx);
+    overflow: hidden;
+    backdrop-filter: blur(var(--vs-glass-blur));
 }
 
 /* Vaultscape plugin canvas rounding & synergy */
@@ -1186,22 +1355,6 @@ body:not(.is-mobile):not(.vs-cards-off) .workspace-split.mod-left-split,
 body:not(.is-mobile):not(.vs-cards-off) .workspace-split.mod-right-split {
     gap: var(--vs-card-gap);
     background-color: transparent;
-}
-
-body:not(.is-mobile):not(.vs-cards-off) .workspace-split.mod-left-split .workspace-tabs,
-body:not(.is-mobile):not(.vs-cards-off) .workspace-split.mod-right-split .workspace-tabs {
-    background-color: var(--vs-sidebar-surface);
-    border: 1px solid var(--background-modifier-border);
-    border-radius: var(--vs-card-radius);
-    box-shadow: var(--vs-card-shadow), var(--vs-specular);
-    overflow: hidden;
-    backdrop-filter: blur(var(--vs-glass-blur));
-    transition: border-color var(--anim-duration-fast) var(--vs-ease-out);
-}
-
-body:not(.is-mobile):not(.vs-cards-off) .workspace-split.mod-left-split .workspace-tabs:hover,
-body:not(.is-mobile):not(.vs-cards-off) .workspace-split.mod-right-split .workspace-tabs:hover {
-    border-color: var(--background-modifier-border-hover);
 }
 
 body:not(.is-mobile):not(.vs-cards-off) .workspace-split.mod-left-split .workspace-leaf,
@@ -1238,8 +1391,9 @@ body:not(.is-mobile):not(.vs-cards-off) .workspace-leaf-resize-handle:active {
 /* Vault switcher footer card */
 body:not(.is-mobile):not(.vs-cards-off) .workspace-sidedock-vault-profile {
     background-color: var(--vs-sidebar-surface);
-    border: 1px solid var(--background-modifier-border);
+    border: 1px solid var(--vs-card-edge);
     border-radius: var(--vs-card-radius);
+    box-shadow: var(--vs-card-fx);
     margin-top: var(--vs-card-gap);
     padding: 6px 10px;
 }
@@ -1298,46 +1452,58 @@ body.vs-tabs-underline .workspace-split.mod-root .workspace-tab-header.is-active
     color: var(--text-muted);
 }
 
-/* --- Ribbon Mode 1 (Default): Centered Floating Glass Bottom Dock --- */
-body:not(.vs-ribbon-bar):not(.vs-ribbon-left):not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary) {
+/* --- The icon bar: a row in the middle of the bottom edge. The row is as wide
+   as the window, and only its buttons take clicks. --- */
+body {
+    --vs-bar-height: calc(10px + 24px * var(--vs-ribbon-zoom));
+}
+body:not(.vs-ribbon-left):not(.is-mobile) .app-container {
+    padding-bottom: var(--vs-bar-height);
+}
+body:not(.vs-ribbon-left):not(.is-mobile):not(.vs-cards-off) .workspace {
+    padding-bottom: 0;
+}
+body:not(.vs-ribbon-left):not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary) {
     position: fixed;
-    bottom: 4px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: auto;
-    height: auto;
+    inset: auto 0 0 0;
+    width: 100%;
+    height: var(--vs-bar-height);
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 12px;
+    margin: 0;
+    z-index: 40;
+    pointer-events: none;
+    background-color: transparent;
+}
+body:not(.vs-ribbon-left):not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary) > * {
+    pointer-events: auto;
+}
+body:not(.vs-ribbon-left):not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary) > :is(.side-dock-actions, .side-dock-settings) {
+    display: flex;
+    flex: none;
     flex-direction: row;
     align-items: center;
     gap: 5px;
-    padding: 4px 12px;
-    z-index: 40;
-    border-radius: 99px;
-    background-color: var(--vs-modal-surface);
-    border: 1px solid var(--background-modifier-border-hover);
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.36), var(--vs-specular);
-    backdrop-filter: blur(calc(var(--vs-glass-blur) + 4px)) saturate(140%);
-}
-body:not(.vs-ribbon-bar):not(.vs-ribbon-left):not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary) .side-dock-actions,
-body:not(.vs-ribbon-bar):not(.vs-ribbon-left):not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary) .side-dock-settings {
-    flex-direction: row;
-    display: flex;
-    gap: 4px;
+    margin: 0;
+    padding: 0;
     zoom: var(--vs-ribbon-zoom);
 }
-body:not(.vs-ribbon-bar):not(.vs-ribbon-left):not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary) .clickable-icon {
-    border-radius: 8px;
-    padding: 4px;
-    transition: transform 120ms var(--vs-ease-out), color 120ms var(--vs-ease-out), background-color 120ms var(--vs-ease-out);
+body:not(.vs-ribbon-left):not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary) > :is(.side-dock-actions, .side-dock-settings):empty {
+    display: none;
 }
-body:not(.vs-ribbon-bar):not(.vs-ribbon-left):not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary) .clickable-icon:hover {
-    transform: translateY(-2px);
+body:not(.vs-ribbon-left):not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary) .clickable-icon {
+    padding: 3px 5px;
+    border-radius: 6px;
+    transition: color 120ms var(--vs-ease-out), background-color 120ms var(--vs-ease-out);
+}
+body:not(.vs-ribbon-left):not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary) .clickable-icon:hover {
     color: var(--vs-accent);
     background-color: color-mix(in srgb, var(--vs-accent) 14%, transparent);
 }
-body:not(.vs-ribbon-bar):not(.vs-ribbon-left):not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary) .clickable-icon:active {
-    transform: scale(0.95);
-}
-body:not(.vs-ribbon-bar):not(.vs-ribbon-left):not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary) .workspace-ribbon-collapse-btn {
+body:not(.vs-ribbon-left):not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary) .workspace-ribbon-collapse-btn {
     display: none;
 }
 body:not(.vs-ribbon-left):not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary) .sidebar-toggle-button {
@@ -1347,40 +1513,14 @@ body:not(.vs-ribbon-left):not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-p
     padding: 0;
     zoom: var(--vs-ribbon-zoom);
 }
-body:not(.vs-ribbon-bar):not(.vs-ribbon-left):not(.is-mobile) .app-container {
-    padding-bottom: calc(24px + 18px * var(--vs-ribbon-zoom));
-}
 
-/* --- Ribbon Mode 2: Full-Width Bottom Icon Bar (click-through wrapper) --- */
-body.vs-ribbon-bar:not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary) {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    width: 100%;
-    height: auto;
-    flex-direction: row;
-    justify-content: center;
-    padding: 3px 16px;
-    z-index: 40;
-    pointer-events: none;
-    background-color: transparent;
-}
-body.vs-ribbon-bar:not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary) > * {
-    pointer-events: auto;
-}
-body.vs-ribbon-bar:not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary) .side-dock-actions,
-body.vs-ribbon-bar:not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary) .side-dock-settings {
-    flex-direction: row;
-    display: flex;
-    gap: 5px;
-    zoom: var(--vs-ribbon-zoom);
-}
-body.vs-ribbon-bar:not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary) .workspace-ribbon-collapse-btn {
-    display: none;
-}
-body.vs-ribbon-bar:not(.is-mobile) .app-container {
-    padding-bottom: calc(18px + 24px * (var(--vs-ribbon-zoom) - 1));
+/* The same bar with a box round the icons */
+body.vs-ribbon-dock:not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary) > .side-dock-actions {
+    padding: 1px 8px;
+    border: 1px solid var(--background-modifier-border-hover);
+    border-radius: 99px;
+    background-color: var(--vs-modal-surface);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.24), var(--vs-specular);
 }
 
 /* Status bar & Vaultscape / Focus pill */
@@ -1405,6 +1545,39 @@ body.vs-ribbon-bar:not(.is-mobile) .app-container {
 .status-bar-item.vaultscape-status:hover {
     background-color: var(--background-modifier-hover);
     color: var(--text-normal);
+}
+body:not(.vs-ribbon-left):not(.is-mobile) .status-bar {
+    bottom: 0;
+    height: var(--vs-bar-height);
+    padding: 0 8px;
+    align-items: center;
+}
+/* Icon bar at the left: the first icon begins below the button of the side panel,
+ * and the status bar gets its own quiet background, because it lies on the note. */
+body.vs-ribbon-left:not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary) > .side-dock-actions {
+    margin-top: 40px;
+}
+body.vs-ribbon-left:not(.is-mobile) .status-bar {
+    border-radius: 8px 0 0 0;
+    background: var(--background-secondary);
+}
+/* The status bar begins where the icons end, so the text never covers them. */
+.workspace-ribbon > :is(.side-dock-actions, .vaultscape-timer) {
+    anchor-name: --vs-bar-end;
+}
+@supports (left: anchor(--vs-bar-end right)) {
+    body:not(.vs-ribbon-left):not(.is-mobile) .status-bar {
+        position: fixed;
+        left: calc(anchor(--vs-bar-end right, 50%) + 8px);
+        right: 0;
+        width: auto;
+        max-width: none;
+        flex-wrap: nowrap;
+        justify-content: flex-end;
+        overflow: hidden;
+        white-space: nowrap;
+        mask-image: linear-gradient(to right, transparent, #000 28px);
+    }
 }
 body.vs-autohide-status .status-bar {
     opacity: 0;
@@ -2207,108 +2380,111 @@ body .notebook-navigator .nn-navigation-pane {
    11. BUTTONS AND SMALL HELPERS (each one has its own switch)
    ============================================================================ */
 
-/* The button of the right side panel, in the lower right corner. The left one
-   is part of the icon bar when the bar is at the bottom. */
-body.vs-side-buttons-bottom:not(.is-mobile) .sidebar-toggle-button.mod-right {
+/* The buttons of the side panels, in the two lower corners. */
+body:not(.vs-side-buttons-bottom-off):not(.is-mobile) .sidebar-toggle-button.mod-right,
+body:not(.vs-side-buttons-bottom-off):not(.vs-ribbon-left):not(.is-mobile) .workspace-ribbon:is(.mod-left, .mod-primary) .sidebar-toggle-button.mod-left {
     position: fixed;
-    right: 4px;
-    bottom: 2px;
-    top: auto;
+    inset: auto auto 0 6px;
+    display: flex;
+    align-items: center;
     width: auto;
-    height: auto;
+    height: calc(var(--vs-bar-height) / var(--vs-ribbon-zoom));
     padding: 0;
     z-index: 41;
     zoom: var(--vs-ribbon-zoom);
 }
-body.vs-side-buttons-bottom:not(.is-mobile) .status-bar {
-    margin-right: calc(36px * var(--vs-ribbon-zoom));
+body:not(.vs-side-buttons-bottom-off):not(.is-mobile) .sidebar-toggle-button.mod-right {
+    inset: auto 6px 0 auto;
+}
+body:not(.vs-side-buttons-bottom-off):not(.is-mobile) .status-bar {
+    margin-right: calc(34px * var(--vs-ribbon-zoom));
 }
 
 /* One title: the file name goes away when the note has its own heading 1. */
-body.vs-one-title .markdown-preview-sizer:has(> .el-h1) .inline-title,
-body.vs-one-title .is-live-preview .cm-sizer:has(> .cm-contentContainer > .cm-content > .HyperMD-header-1) > .inline-title {
+body:not(.vs-one-title-off) .markdown-preview-sizer:has(> .el-h1) .inline-title,
+body:not(.vs-one-title-off) .is-live-preview .cm-sizer:has(> .cm-contentContainer > .cm-content > .HyperMD-header-1) > .inline-title {
     display: none;
 }
-body.vs-one-title .markdown-source-view.is-live-preview .cm-content > div:first-child + .cm-line.HyperMD-header-1 {
+body:not(.vs-one-title-off) .markdown-source-view.is-live-preview .cm-content > div:first-child + .cm-line.HyperMD-header-1 {
     padding-top: 0;
 }
 
-body.vs-title-high:not(.is-mobile) .view-content .markdown-preview-view,
-body.vs-title-high:not(.is-mobile) .view-content .markdown-source-view.mod-cm6 .cm-scroller {
+body:not(.vs-title-high-off):not(.is-mobile) .view-content .markdown-preview-view,
+body:not(.vs-title-high-off):not(.is-mobile) .view-content .markdown-source-view.mod-cm6 .cm-scroller {
     padding-top: 6px;
 }
-body.vs-title-high:not(.is-mobile) .inline-title {
+body:not(.vs-title-high-off):not(.is-mobile) :is(.inline-title, .markdown-preview-section > .el-h1:first-of-type > h1) {
     margin-top: 0;
 }
 
 /* Small properties. In a side panel, the name and the value stay on one row. */
-body.vs-props-small .metadata-property {
+body:not(.vs-props-small-off) .metadata-property {
     min-height: 0;
     padding: 0;
 }
-body.vs-props-small .metadata-property-key,
-body.vs-props-small .metadata-property-value {
+body:not(.vs-props-small-off) .metadata-property-key,
+body:not(.vs-props-small-off) .metadata-property-value {
     font-size: 0.72em;
     --metadata-input-height: 20px;
 }
-body.vs-props-small .workspace-leaf-content:is([data-type="file-properties"], [data-type="all-properties"]) {
+body:not(.vs-props-small-off) .workspace-leaf-content:is([data-type="file-properties"], [data-type="all-properties"]) {
     --metadata-label-width: 64px;
 }
-body.vs-props-small .workspace-leaf-content:is([data-type="file-properties"], [data-type="all-properties"]) .view-content {
+body:not(.vs-props-small-off) .workspace-leaf-content:is([data-type="file-properties"], [data-type="all-properties"]) .view-content {
     padding-left: 4px;
     padding-right: 4px;
 }
-body.vs-props-small .workspace-leaf-content:is([data-type="file-properties"], [data-type="all-properties"]) .metadata-property {
+body:not(.vs-props-small-off) .workspace-leaf-content:is([data-type="file-properties"], [data-type="all-properties"]) .metadata-property {
     flex-wrap: nowrap;
 }
-body.vs-props-small .workspace-leaf-content:is([data-type="file-properties"], [data-type="all-properties"]) .metadata-property-key {
+body:not(.vs-props-small-off) .workspace-leaf-content:is([data-type="file-properties"], [data-type="all-properties"]) .metadata-property-key {
     width: var(--metadata-label-width);
     min-width: var(--metadata-label-width);
 }
-body.vs-props-small .workspace-leaf-content:is([data-type="file-properties"], [data-type="all-properties"]) .metadata-property-key-input {
+body:not(.vs-props-small-off) .workspace-leaf-content:is([data-type="file-properties"], [data-type="all-properties"]) .metadata-property-key-input {
     padding: 2px;
 }
-body.vs-props-small .workspace-leaf-content:is([data-type="file-properties"], [data-type="all-properties"]) .metadata-property-value {
+body:not(.vs-props-small-off) .workspace-leaf-content:is([data-type="file-properties"], [data-type="all-properties"]) .metadata-property-value {
     min-width: 0;
     margin-top: 0;
     padding-inline-start: 0;
 }
-body.vs-props-small .workspace-leaf-content:is([data-type="file-properties"], [data-type="all-properties"]) .multi-select-pill {
+body:not(.vs-props-small-off) .workspace-leaf-content:is([data-type="file-properties"], [data-type="all-properties"]) .multi-select-pill {
     max-width: 100%;
     font-size: 10px;
     --tag-padding-x: 0.4em;
     --tag-padding-y: 0.15em;
 }
 
-body.vs-lists-narrow .nav-files-container {
+body:not(.vs-lists-narrow-off) .nav-files-container {
     padding-left: 4px;
     padding-right: 4px;
 }
-body.vs-lists-narrow .nn-split-container {
+body:not(.vs-lists-narrow-off) .nn-split-container {
     --nn-scroller-padding: 0px;
     --nn-nav-item-padding-horizontal: 0px;
     --nn-file-item-padding-horizontal: 0px;
 }
 
 /* The buttons of the graph. An open settings box stays. */
-body.vs-graph-buttons-hover:not(.is-mobile) .graph-controls.is-close {
+body:not(.vs-graph-buttons-hover-off):not(.is-mobile) .graph-controls.is-close {
     opacity: 0;
     transition: opacity 120ms var(--vs-ease-out);
 }
-body.vs-graph-buttons-hover:not(.is-mobile) .workspace-leaf-content:hover .graph-controls.is-close,
-body.vs-graph-buttons-hover:not(.is-mobile) .graph-controls.is-close:focus-within {
+body:not(.vs-graph-buttons-hover-off):not(.is-mobile) .workspace-leaf-content:hover .graph-controls.is-close,
+body:not(.vs-graph-buttons-hover-off):not(.is-mobile) .graph-controls.is-close:focus-within {
     opacity: 1;
 }
 /* The same for the Spherical Graph plugin: the globe fills the panel. */
-body.vs-graph-buttons-hover:not(.is-mobile) .spherical-graph-view {
+body:not(.vs-graph-buttons-hover-off):not(.is-mobile) .spherical-graph-view {
     position: relative;
 }
-body.vs-graph-buttons-hover:not(.is-mobile) .spherical-graph-view > .spherical-graph-stage {
+body:not(.vs-graph-buttons-hover-off):not(.is-mobile) .spherical-graph-view > .spherical-graph-stage {
     position: absolute;
     inset: 0;
     height: auto;
 }
-body.vs-graph-buttons-hover:not(.is-mobile) .spherical-graph-view > :is(.spherical-graph-toolbar, .spherical-graph-status-rail) {
+body:not(.vs-graph-buttons-hover-off):not(.is-mobile) .spherical-graph-view > :is(.spherical-graph-toolbar, .spherical-graph-status-rail) {
     position: absolute;
     left: 0;
     right: 0;
@@ -2317,14 +2493,14 @@ body.vs-graph-buttons-hover:not(.is-mobile) .spherical-graph-view > :is(.spheric
     pointer-events: none;
     transition: opacity 400ms ease-in-out 2s;
 }
-body.vs-graph-buttons-hover:not(.is-mobile) .spherical-graph-view > .spherical-graph-toolbar {
+body:not(.vs-graph-buttons-hover-off):not(.is-mobile) .spherical-graph-view > .spherical-graph-toolbar {
     top: 0;
 }
-body.vs-graph-buttons-hover:not(.is-mobile) .spherical-graph-view > .spherical-graph-status-rail {
+body:not(.vs-graph-buttons-hover-off):not(.is-mobile) .spherical-graph-view > .spherical-graph-status-rail {
     bottom: 0;
 }
-body.vs-graph-buttons-hover:not(.is-mobile) .spherical-graph-view:hover > :is(.spherical-graph-toolbar, .spherical-graph-status-rail),
-body.vs-graph-buttons-hover:not(.is-mobile) .spherical-graph-view > :is(.spherical-graph-toolbar, .spherical-graph-status-rail):focus-within {
+body:not(.vs-graph-buttons-hover-off):not(.is-mobile) .spherical-graph-view:hover > :is(.spherical-graph-toolbar, .spherical-graph-status-rail),
+body:not(.vs-graph-buttons-hover-off):not(.is-mobile) .spherical-graph-view > :is(.spherical-graph-toolbar, .spherical-graph-status-rail):focus-within {
     opacity: 1;
     pointer-events: auto;
     transition-delay: 0s;
@@ -2347,15 +2523,15 @@ body.vs-graph-buttons-hover:not(.is-mobile) .spherical-graph-view > :is(.spheric
     inherits: false;
     initial-value: 0;
 }
-body.vs-size-labels:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split) {
+body:not(.vs-size-labels-off):not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split) {
     container-type: inline-size;
     position: relative;
 }
-body.vs-size-labels:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split) > .workspace-tabs {
+body:not(.vs-size-labels-off):not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split) > .workspace-tabs {
     container-type: size;
 }
-body.vs-size-labels:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split)::after,
-body.vs-size-labels:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split) > .workspace-tabs::after {
+body:not(.vs-size-labels-off):not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split)::after,
+body:not(.vs-size-labels-off):not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split) > .workspace-tabs::after {
     --vs-size-px: round(tan(atan2(100cqw, 1px)));
     counter-reset: vs-size var(--vs-size-px);
     content: "Width " counter(vs-size) " px";
@@ -2374,26 +2550,26 @@ body.vs-size-labels:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-ri
     opacity: 0;
     transition: opacity 150ms;
 }
-body.vs-size-labels:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split) > .workspace-tabs::after {
+body:not(.vs-size-labels-off):not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split) > .workspace-tabs::after {
     --vs-size-px: round(tan(atan2(100cqh, 1px)));
     content: "Height " counter(vs-size) " px";
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
 }
-body.vs-size-labels:not(.is-mobile) .workspace-split.mod-left-split::after {
+body:not(.vs-size-labels-off):not(.is-mobile) .workspace-split.mod-left-split::after {
     right: 14px;
 }
-body.vs-size-labels:not(.is-mobile) .workspace-split.mod-right-split::after {
+body:not(.vs-size-labels-off):not(.is-mobile) .workspace-split.mod-right-split::after {
     left: 14px;
 }
-body.vs-size-labels:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split):has(> .workspace-leaf-resize-handle:is(:hover, :active))::after,
-body.vs-size-labels:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split) > .workspace-tabs:has(> .workspace-leaf-resize-handle:is(:hover, :active))::after,
-body.vs-size-labels:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split) > .workspace-tabs:has(> .workspace-leaf-resize-handle:is(:hover, :active)) + .workspace-tabs::after {
+body:not(.vs-size-labels-off):not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split):has(> .workspace-leaf-resize-handle:is(:hover, :active))::after,
+body:not(.vs-size-labels-off):not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split) > .workspace-tabs:has(> .workspace-leaf-resize-handle:is(:hover, :active))::after,
+body:not(.vs-size-labels-off):not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-right-split) > .workspace-tabs:has(> .workspace-leaf-resize-handle:is(:hover, :active)) + .workspace-tabs::after {
     opacity: 1;
 }
 /* The text size shows for a moment after a change: one number follows late. */
-body.vs-size-labels:not(.is-mobile)::after {
+body:not(.vs-size-labels-off):not(.is-mobile)::after {
     --vs-font-now: round(tan(atan2(var(--font-text-size), 1px)));
     --vs-font-lag: var(--vs-font-now);
     transition: --vs-font-lag 0s 1.5s, opacity 200ms;
@@ -2418,44 +2594,44 @@ body.vs-size-labels:not(.is-mobile)::after {
 body {
     --vs-calendar-zoom: 1;
 }
-body.vs-calendar-small #calendar-container {
+body:not(.vs-calendar-small-off) #calendar-container {
     padding: 0 6px;
 }
-body.vs-calendar-small #calendar-container .calendar {
+body:not(.vs-calendar-small-off) #calendar-container .calendar {
     font-size: calc(1.2em * var(--vs-calendar-zoom));
     border-collapse: collapse;
 }
-body.vs-calendar-small #calendar-container .nav {
+body:not(.vs-calendar-small-off) #calendar-container .nav {
     margin: 0 0 2px;
     padding: 0 8px;
 }
-body.vs-calendar-small #calendar-container :is(.month, .year) {
+body:not(.vs-calendar-small-off) #calendar-container :is(.month, .year) {
     font-size: 0.8em;
     line-height: 1;
 }
-body.vs-calendar-small #calendar-container .reset-button {
+body:not(.vs-calendar-small-off) #calendar-container .reset-button {
     padding: 0;
     line-height: 1;
 }
-body.vs-calendar-small #calendar-container .nav svg {
+body:not(.vs-calendar-small-off) #calendar-container .nav svg {
     width: calc(8px * var(--vs-calendar-zoom));
     height: calc(8px * var(--vs-calendar-zoom));
 }
-body.vs-calendar-small #calendar-container :is(th, .day, .week-num) {
+body:not(.vs-calendar-small-off) #calendar-container :is(th, .day, .week-num) {
     padding: 0;
     font-size: 0.7em;
 }
-body.vs-calendar-small #calendar-container td {
+body:not(.vs-calendar-small-off) #calendar-container td {
     padding: 1px 0;
     line-height: 1.2;
 }
-body.vs-calendar-small #calendar-container :is(svg.dot, svg.hollow) {
+body:not(.vs-calendar-small-off) #calendar-container :is(svg.dot, svg.hollow) {
     width: calc(4px * var(--vs-calendar-zoom));
     height: calc(4px * var(--vs-calendar-zoom));
     margin: 0 1px;
 }
 
-body.vs-phone-panel-wide.is-phone {
+body:not(.vs-phone-panel-wide-off).is-phone {
     --mobile-sidebar-width: 100vw;
     --mobile-sidebar-max-width: 100vw;
 }
