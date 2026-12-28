@@ -162,6 +162,18 @@ settings:
                 label: Plum
                 value: vs-surface-amethyst
             -
+                label: Green black
+                value: vs-surface-green
+            -
+                label: Warm black
+                value: vs-surface-ink
+            -
+                label: Indigo
+                value: vs-surface-indigo
+            -
+                label: Moss
+                value: vs-surface-moss
+            -
                 label: Your own (below)
                 value: vs-surface-custom
     -
@@ -271,6 +283,9 @@ settings:
             -
                 label: Only a shadow
                 value: vs-border-elevation
+            -
+                label: A light edge
+                value: vs-border-glow
     -
         id: vs-active-glow-on
         title: Show which note is active
@@ -300,10 +315,10 @@ settings:
         default: vs-ribbon-dock
         options:
             -
-                label: At the bottom, in the middle
+                label: Bottom, in a box
                 value: vs-ribbon-dock
             -
-                label: At the bottom, full width
+                label: Bottom, no box
                 value: vs-ribbon-bar
             -
                 label: At the left
@@ -348,6 +363,9 @@ settings:
             -
                 label: Gold and blue
                 value: vs-headings-classic
+            -
+                label: Gold and sand
+                value: vs-headings-sand
             -
                 label: Ice blue
                 value: vs-headings-nordic
@@ -726,6 +744,30 @@ body.vs-use-custom-accent {
     --vs-text-base: #e0deeb;
     --vs-muted-base: #a19cb5;
 }
+.theme-dark.vs-surface-green {
+    --vs-bg-base: #1b221f;
+    --vs-void-base: #222825;
+    --vs-text-base: #dde5e1;
+    --vs-muted-base: #97a5a0;
+}
+.theme-dark.vs-surface-ink {
+    --vs-bg-base: #171412;
+    --vs-void-base: #0e0c0b;
+    --vs-text-base: #ddd6cb;
+    --vs-muted-base: #a1988c;
+}
+.theme-dark.vs-surface-indigo {
+    --vs-bg-base: #1a1c2a;
+    --vs-void-base: #10111b;
+    --vs-text-base: #dcdcea;
+    --vs-muted-base: #9a9cb5;
+}
+.theme-dark.vs-surface-moss {
+    --vs-bg-base: #232a27;
+    --vs-void-base: #161b19;
+    --vs-text-base: #d8e0d9;
+    --vs-muted-base: #9aa89f;
+}
 .theme-dark.vs-surface-custom {
     --vs-bg-base: var(--vs-custom-bg);
     --vs-void-base: var(--vs-custom-void);
@@ -745,6 +787,11 @@ body.vs-use-custom-accent {
 }
 
 /* Dark Heading Palettes */
+.theme-dark.vs-headings-sand {
+    --vs-h3-color: #E6D5AE;
+    --vs-h4-color: #cfc3a4;
+    --vs-h5-color: #b9b19b;
+}
 .theme-dark.vs-headings-nordic {
     --vs-h1-color: #eef6fa;
     --vs-h2-color: #82cfff;
@@ -900,6 +947,11 @@ body.vs-use-custom-accent {
 }
 
 /* Light Heading Palettes (WCAG AA/AAA calibrated for bright paper) */
+.theme-light.vs-headings-sand {
+    --vs-h3-color: #75602f;
+    --vs-h4-color: #6b5c3c;
+    --vs-h5-color: #665d4b;
+}
 .theme-light.vs-headings-nordic {
     --vs-h1-color: #10202e;
     --vs-h2-color: #195f8c;
@@ -963,6 +1015,14 @@ body.vs-border-elevation .workspace-split.mod-root,
 body.vs-border-elevation .workspace-split.mod-left-split .workspace-tabs,
 body.vs-border-elevation .workspace-split.mod-right-split .workspace-tabs {
     border-color: transparent;
+}
+
+/* A light edge round each card, with a small soft glow. */
+body.vs-border-glow:not(.is-mobile):not(.vs-cards-off) .workspace-split.mod-root,
+body.vs-border-glow:not(.is-mobile):not(.vs-cards-off) .workspace-split.mod-left-split .workspace-tabs,
+body.vs-border-glow:not(.is-mobile):not(.vs-cards-off) .workspace-split.mod-right-split .workspace-tabs {
+    border-color: color-mix(in srgb, var(--text-normal) 58%, transparent);
+    box-shadow: 0 0 3px 1px color-mix(in srgb, var(--text-normal) 18%, transparent);
 }
 
 /* Letters */
