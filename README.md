@@ -40,6 +40,8 @@ There are two ways. Use one of them:
 | Text and headings | The letters, the colours of the headings, checkboxes and the width of the text |
 | The window | Space in tables, the status bar and the icons of the side panels |
 
+Under **Text and headings** there is a font that is easy to read, made for people with low vision. It is off at first.
+
 Under **Buttons and small helpers** there are more switches. All of them are on at first, and you can switch off each one:
 
 - **Tabs above the cards.** Off: the tabs stand inside the card.
@@ -66,3 +68,5 @@ The theme is one CSS file. It loads nothing from the network.
 ## Licence
 
 [MIT](LICENSE)
+
+The easy to read font is Atkinson Hyperlegible Next, with the SIL Open Font License 1.1. The font and its licence are at the end of `theme.css`. Nothing is downloaded.
