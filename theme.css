@@ -634,6 +634,16 @@ settings:
                 label: 'Off'
                 value: vs-phone-panel-wide-off
     -
+        id: vs-wide-gap
+        title: Side gap of wide pages
+        description: "For a note with the property cssclasses: wide-page"
+        type: variable-number-slider
+        format: px
+        default: 10
+        min: 0
+        max: 80
+        step: 2
+    -
         id: vs-calendar-zoom
         title: Size of the small calendar
         type: variable-number-slider
@@ -2700,12 +2710,21 @@ body:not(.vs-phone-panel-wide-off).is-phone {
     white-space: nowrap;
 }
 
-/* Classes for one note: `wide-page` and `no-padding` use the full width,
-   `no-title` hides the title and the properties. */
+/* Classes for one note. Write them in the property `cssclasses` of the note.
+   `wide-page`: the full width of the pane. --vs-wide-gap is the space at each side.
+   `no-padding`: almost no space at the sides, for lists of tasks and side panels.
+   `no-title`: hides the title and the properties, and the empty space above. */
+body {
+    --vs-wide-gap: 10px;
+}
 .wide-page,
 .no-padding {
     --file-line-width: 100%;
-    --file-margins: 18px 10px;
+    --file-margins: 18px var(--vs-wide-gap);
+}
+/* Room for the outline of a card that a Dataview script draws. */
+.wide-page .block-language-dataviewjs {
+    padding: 4px;
 }
 .no-padding {
     --file-margins: 18px 4px;
@@ -2713,8 +2732,17 @@ body:not(.vs-phone-panel-wide-off).is-phone {
 :is(.wide-page, .no-padding) :is(.markdown-preview-sizer, .markdown-preview-section, .cm-sizer) {
     max-width: none;
 }
-.no-title :is(.inline-title, .metadata-container) {
+.no-title :is(.inline-title, .metadata-container, .mod-header) {
     display: none;
+}
+body:not(.is-mobile) .no-title {
+    --file-margins: 4px var(--vs-wide-gap);
+}
+body:not(.is-mobile) .no-title:not(.wide-page):not(.no-padding) {
+    --file-margins: 4px 24px;
+}
+body:not(.is-mobile) .no-title.no-padding {
+    --file-margins: 4px;
 }
 
 /* Clean print / PDF export. :not(#vs-screen) makes these rules stronger than

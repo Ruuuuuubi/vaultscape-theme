@@ -57,7 +57,28 @@ Under **Buttons and small helpers** there are more switches. All of them are on 
 
 ## In a note
 
-Notes can use these classes in the property `cssclasses`: `wide`, `wide-page`, `no-padding`, `dashboard`, `cards`, `zen-reading`, `hide-title` and `no-title`.
+Add the property `cssclasses` to a note, and write one or more of these names in it:
+
+| Name | What it does |
+|---|---|
+| `wide-page` | The note uses the full width of the pane, with a small gap at each side. Good for dashboards and wide tables |
+| `no-padding` | Almost no gap at the sides. Good for a list of tasks, or a note in a side panel |
+| `no-title` | Hides the title, the properties and the empty space above |
+| `hide-title` | Hides only the title |
+| `wide`, `dashboard` | The full width with a larger gap. `dashboard` also has smaller headings |
+| `cards` | Shows a table as cards |
+| `zen-reading` | A calm, narrow page |
+
+Example, at the top of the note:
+
+```yaml
+---
+cssclasses:
+  - wide-page
+---
+```
+
+The gap of `wide-page` is 10 px. To change it for all notes, use **Settings > Vaultscape > Theme > Cards and icons > Side gap**, or **Side gap of wide pages** in the Style Settings plugin.
 
 A callout `[!nav]` shows its links as one quiet row.
 
