@@ -1,6 +1,10 @@
 # Vaultscape theme
 
-A quiet dark and light theme for Obsidian. The parts of the window are separate cards, the icon bar is at the bottom, and the text comes first.
+**Give your thoughts a place.** A quiet dark and light theme for Obsidian.
+
+Thoughts pick things up from their surroundings. This theme keeps those surroundings calm: soft colours, clear cards, and the text first. Choose one of 14 ready themes, or make the room your own.
+
+The parts of the window are separate cards, and the icon bar is at the bottom.
 
 | Dark | Light |
 |---|---|
