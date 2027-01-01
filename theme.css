@@ -8,11 +8,92 @@ name: Vaultscape theme
 id: vaultscape-theme
 settings:
     -
+        id: vs-start-heading
+        title: Start here
+        type: heading
+        level: 2
+        collapsed: false
+    -
+        id: vs-start-info
+        title: Choose a ready theme, or open a part below
+        description: 'You see each change at once. If you also use the Vaultscape plugin: its tab Theme has the same choices and more. While "Change the colours of Obsidian" is on there, that tab decides, and the choices here wait.'
+        type: info-text
+    -
+        id: vs-ready-dark-choice
+        title: Ready theme for dark mode
+        description: 'What you change in the parts below is stronger.'
+        type: class-select
+        allowEmpty: false
+        default: vs-ready-none
+        options:
+            -
+                label: None
+                value: vs-ready-none
+            -
+                label: Slate
+                value: vs-ready-slate
+            -
+                label: Green night
+                value: vs-ready-green-night
+            -
+                label: Frosted
+                value: vs-ready-frosted
+            -
+                label: Graphite
+                value: vs-ready-graphite
+            -
+                label: Warm ink
+                value: vs-ready-warm-ink
+            -
+                label: Indigo
+                value: vs-ready-indigo
+            -
+                label: Moss
+                value: vs-ready-moss
+            -
+                label: Dusk
+                value: vs-ready-dusk
+            -
+                label: Fjord
+                value: vs-ready-fjord
+            -
+                label: Workshop
+                value: vs-ready-workshop
+            -
+                label: Black
+                value: vs-ready-black
+    -
+        id: vs-ready-light-choice
+        title: Ready theme for light mode
+        description: 'What you change in the parts below is stronger.'
+        type: class-select
+        allowEmpty: false
+        default: vs-ready-none
+        options:
+            -
+                label: None
+                value: vs-ready-none
+            -
+                label: Paper
+                value: vs-ready-paper
+            -
+                label: Cool paper
+                value: vs-ready-cool-paper
+            -
+                label: Warm paper
+                value: vs-ready-warm-paper
+    -
+        id: vs-font-readable
+        title: Easy to read font
+        description: 'Made for people with low vision. For the notes and the window.'
+        type: class-toggle
+        default: false
+    -
         id: vs-readability-heading
         title: Reading
         type: heading
         level: 2
-        collapsed: false
+        collapsed: true
     -
         id: vs-veil-mode
         title: Shade behind the text
@@ -109,7 +190,7 @@ settings:
         title: Colours
         type: heading
         level: 2
-        collapsed: false
+        collapsed: true
     -
         id: vs-use-custom-accent
         title: Use your own accent colour
@@ -118,6 +199,7 @@ settings:
     -
         id: vs-custom-accent
         title: Your accent colour
+        description: 'For the switch above.'
         type: variable-themed-color
         format: hex
         default-dark: '#31b991'
@@ -198,6 +280,7 @@ settings:
     -
         id: vs-custom-bg
         title: Your own page colour
+        description: 'If you chose "Your own" as the page.'
         type: variable-themed-color
         format: hex
         default-dark: '#27282d'
@@ -205,6 +288,7 @@ settings:
     -
         id: vs-custom-void
         title: Your own colour between the cards
+        description: 'If you chose "Your own" as the page.'
         type: variable-themed-color
         format: hex
         default-dark: '#16171b'
@@ -212,6 +296,7 @@ settings:
     -
         id: vs-custom-text
         title: Your own text colour
+        description: 'If you chose "Your own" as the page.'
         type: variable-themed-color
         format: hex
         default-dark: '#d3ded9'
@@ -337,12 +422,6 @@ settings:
         type: heading
         level: 2
         collapsed: true
-    -
-        id: vs-font-readable
-        title: Easy to read font
-        description: Made for people with low vision. For the notes and the window.
-        type: class-toggle
-        default: false
     -
         id: vs-typography-voice
         title: Letters
@@ -711,6 +790,13 @@ settings:
 /* Explicit exact hex accent override (when enabled in Style Settings or Theme Studio) */
 body.vs-use-custom-accent {
     --vs-accent: var(--vs-custom-accent);
+    --interactive-accent: var(--vs-accent);
+    --color-accent: var(--vs-accent);
+    --text-accent: var(--vs-accent);
+}
+.theme-dark.vs-use-custom-accent {
+    --interactive-accent-hover: color-mix(in srgb, var(--vs-accent) 84%, white);
+    --text-accent-hover: color-mix(in srgb, var(--vs-accent) 82%, white);
 }
 
 /* ============================================================================
@@ -1131,6 +1217,377 @@ body {
     --vs-card-fx: var(--vs-card-shadow), var(--vs-specular);
 }
 
+/* READY THEMES: start */
+/* The same ready themes as in the Vaultscape plugin. Each other choice in Style
+   Settings is stronger than these rules, so you can change a part of a theme. */
+:where(.theme-dark).vs-ready-slate {
+    --vs-accent: #31b991;
+    --interactive-accent: var(--vs-accent);
+    --color-accent: var(--vs-accent);
+    --text-accent: var(--vs-accent);
+    --interactive-accent-hover: color-mix(in srgb, var(--vs-accent) 84%, white);
+    --text-accent-hover: color-mix(in srgb, var(--vs-accent) 82%, white);
+    --text-on-accent: #0c1411;
+    --vs-veil-opacity: 0.5;
+    --vs-veil-blur: 6px;
+    --vs-sidebar-darken: 26%;
+    --vs-sidebar-opacity: 0.92;
+    --vs-card-opacity: 0.84;
+    --vs-card-gap: 8px;
+    --vs-card-radius: 12px;
+}
+:where(.theme-dark).vs-ready-green-night {
+    --vs-bg-base: #1b221f;
+    --vs-void-base: #222825;
+    --vs-text-base: #dde5e1;
+    --vs-muted-base: #97a5a0;
+    --vs-accent: #31b991;
+    --interactive-accent: var(--vs-accent);
+    --color-accent: var(--vs-accent);
+    --text-accent: var(--vs-accent);
+    --interactive-accent-hover: color-mix(in srgb, var(--vs-accent) 84%, white);
+    --text-accent-hover: color-mix(in srgb, var(--vs-accent) 82%, white);
+    --text-on-accent: #0c1411;
+    --vs-veil-opacity: 0.42;
+    --vs-veil-blur: 0px;
+    --vs-sidebar-darken: 3%;
+    --vs-sidebar-opacity: 0.94;
+    --vs-card-opacity: 0.84;
+    --vs-card-gap: 8px;
+    --vs-card-radius: 6px;
+    --vs-h3-color: #E6D5AE;
+    --vs-h4-color: #cfc3a4;
+    --vs-h5-color: #b9b19b;
+    --vs-card-edge: color-mix(in srgb, var(--text-normal) 58%, transparent);
+    --vs-card-fx: 0 0 3px 1px color-mix(in srgb, var(--text-normal) 18%, transparent);
+}
+:where(.theme-dark).vs-ready-frosted {
+    --vs-bg-base: #1b1d23;
+    --vs-void-base: #101216;
+    --vs-accent: #31b991;
+    --interactive-accent: var(--vs-accent);
+    --color-accent: var(--vs-accent);
+    --text-accent: var(--vs-accent);
+    --interactive-accent-hover: color-mix(in srgb, var(--vs-accent) 84%, white);
+    --text-accent-hover: color-mix(in srgb, var(--vs-accent) 82%, white);
+    --text-on-accent: #0c1411;
+    --vs-veil-opacity: 0.7;
+    --vs-veil-blur: 12px;
+    --vs-sidebar-darken: 26%;
+    --vs-sidebar-opacity: 0.92;
+    --vs-card-opacity: 0.84;
+    --vs-card-gap: 9px;
+    --vs-card-radius: 14px;
+    --text-normal: #e8f0ed;
+    --text-muted: #b0bdb9;
+    --text-faint: #818f8c;
+}
+:where(.theme-dark).vs-ready-graphite {
+    --vs-bg-base: #141518;
+    --vs-void-base: #0b0c0e;
+    --vs-text-base: #e3e6ea;
+    --vs-muted-base: #9096a0;
+    --vs-accent: #6e8efb;
+    --interactive-accent: var(--vs-accent);
+    --color-accent: var(--vs-accent);
+    --text-accent: var(--vs-accent);
+    --interactive-accent-hover: color-mix(in srgb, var(--vs-accent) 84%, white);
+    --text-accent-hover: color-mix(in srgb, var(--vs-accent) 82%, white);
+    --text-on-accent: #0c1411;
+    --vs-veil-opacity: 0.5;
+    --vs-veil-blur: 6px;
+    --vs-sidebar-darken: 26%;
+    --vs-sidebar-opacity: 0.92;
+    --vs-card-opacity: 0.84;
+    --vs-card-gap: 7px;
+    --vs-card-radius: 10px;
+    --text-normal: #e8f0ed;
+    --text-muted: #b0bdb9;
+    --text-faint: #818f8c;
+    --vs-h1-color: #f4f6f7;
+    --vs-h2-color: #d7dde0;
+    --vs-h3-color: #b8c2c7;
+    --vs-h4-color: #9ba6ac;
+    --vs-h5-color: #838e94;
+    --vs-bold-color: #ffffff;
+    --vs-italic-color: #c5cfd4;
+}
+:where(.theme-dark).vs-ready-warm-ink {
+    --vs-bg-base: #171412;
+    --vs-void-base: #0e0c0b;
+    --vs-text-base: #ddd6cb;
+    --vs-muted-base: #a1988c;
+    --vs-accent: #4fb0a2;
+    --interactive-accent: var(--vs-accent);
+    --color-accent: var(--vs-accent);
+    --text-accent: var(--vs-accent);
+    --interactive-accent-hover: color-mix(in srgb, var(--vs-accent) 84%, white);
+    --text-accent-hover: color-mix(in srgb, var(--vs-accent) 82%, white);
+    --text-on-accent: #0c1411;
+    --vs-veil-opacity: 0.5;
+    --vs-veil-blur: 6px;
+    --vs-sidebar-darken: 20%;
+    --vs-sidebar-opacity: 0.92;
+    --vs-card-opacity: 0.84;
+    --vs-card-gap: 8px;
+    --vs-card-radius: 10px;
+    --vs-h1-color: #f7efe5;
+    --vs-h2-color: #f2be78;
+    --vs-h3-color: #e6946c;
+    --vs-h4-color: #d9b88c;
+    --vs-h5-color: #c79a8c;
+    --vs-bold-color: #ff8c6b;
+    --vs-italic-color: #f5cd8c;
+    --background-modifier-border: rgba(128, 138, 148, 0.065);
+    --background-modifier-border-hover: rgba(128, 138, 148, 0.15);
+}
+:where(.theme-dark).vs-ready-indigo {
+    --vs-bg-base: #1a1c2a;
+    --vs-void-base: #10111b;
+    --vs-text-base: #dcdcea;
+    --vs-muted-base: #9a9cb5;
+    --vs-accent: #8aa2e0;
+    --interactive-accent: var(--vs-accent);
+    --color-accent: var(--vs-accent);
+    --text-accent: var(--vs-accent);
+    --interactive-accent-hover: color-mix(in srgb, var(--vs-accent) 84%, white);
+    --text-accent-hover: color-mix(in srgb, var(--vs-accent) 82%, white);
+    --text-on-accent: #0c1411;
+    --vs-veil-opacity: 0.5;
+    --vs-veil-blur: 6px;
+    --vs-sidebar-darken: 26%;
+    --vs-sidebar-opacity: 0.92;
+    --vs-card-opacity: 0.84;
+    --vs-card-gap: 8px;
+    --vs-card-radius: 12px;
+}
+:where(.theme-dark).vs-ready-moss {
+    --vs-bg-base: #232a27;
+    --vs-void-base: #161b19;
+    --vs-text-base: #d8e0d9;
+    --vs-muted-base: #9aa89f;
+    --vs-accent: #8cc29a;
+    --interactive-accent: var(--vs-accent);
+    --color-accent: var(--vs-accent);
+    --text-accent: var(--vs-accent);
+    --interactive-accent-hover: color-mix(in srgb, var(--vs-accent) 84%, white);
+    --text-accent-hover: color-mix(in srgb, var(--vs-accent) 82%, white);
+    --text-on-accent: #0c1411;
+    --vs-veil-opacity: 0.56;
+    --vs-veil-blur: 6px;
+    --vs-sidebar-darken: 26%;
+    --vs-sidebar-opacity: 0.92;
+    --vs-card-opacity: 0.84;
+    --vs-card-gap: 9px;
+    --vs-card-radius: 14px;
+    --vs-h1-color: #ecf7f2;
+    --vs-h2-color: #52d1a8;
+    --vs-h3-color: #8cd4c5;
+    --vs-h4-color: #f2c57c;
+    --vs-h5-color: #8ebde8;
+    --vs-bold-color: #7ee3bd;
+    --vs-italic-color: #e8c78a;
+    --background-modifier-border: transparent;
+    --background-modifier-border-hover: color-mix(in srgb, var(--vs-border-mix) 12%, transparent);
+    --vs-active-ring: transparent;
+    --vs-card-edge: transparent;
+}
+:where(.theme-dark).vs-ready-dusk {
+    --vs-bg-base: #1b1826;
+    --vs-void-base: #100e18;
+    --vs-text-base: #e0deeb;
+    --vs-muted-base: #a19cb5;
+    --vs-accent: #bda2e6;
+    --interactive-accent: var(--vs-accent);
+    --color-accent: var(--vs-accent);
+    --text-accent: var(--vs-accent);
+    --interactive-accent-hover: color-mix(in srgb, var(--vs-accent) 84%, white);
+    --text-accent-hover: color-mix(in srgb, var(--vs-accent) 82%, white);
+    --text-on-accent: #0c1411;
+    --vs-veil-opacity: 0.5;
+    --vs-veil-blur: 6px;
+    --vs-sidebar-darken: 26%;
+    --vs-sidebar-opacity: 0.92;
+    --vs-card-opacity: 0.84;
+    --vs-card-gap: 8px;
+    --vs-card-radius: 14px;
+    --vs-h1-color: #f7efe5;
+    --vs-h2-color: #f2be78;
+    --vs-h3-color: #e6946c;
+    --vs-h4-color: #d9b88c;
+    --vs-h5-color: #c79a8c;
+    --vs-bold-color: #ff8c6b;
+    --vs-italic-color: #f5cd8c;
+}
+:where(.theme-dark).vs-ready-fjord {
+    --vs-bg-base: #161e29;
+    --vs-void-base: #0d131b;
+    --vs-text-base: #d8e4ec;
+    --vs-muted-base: #91a4b5;
+    --vs-accent: #6cc4e8;
+    --interactive-accent: var(--vs-accent);
+    --color-accent: var(--vs-accent);
+    --text-accent: var(--vs-accent);
+    --interactive-accent-hover: color-mix(in srgb, var(--vs-accent) 84%, white);
+    --text-accent-hover: color-mix(in srgb, var(--vs-accent) 82%, white);
+    --text-on-accent: #0c1411;
+    --vs-veil-opacity: 0.5;
+    --vs-veil-blur: 6px;
+    --vs-sidebar-darken: 30%;
+    --vs-sidebar-opacity: 0.92;
+    --vs-card-opacity: 0.84;
+    --vs-card-gap: 8px;
+    --vs-card-radius: 10px;
+    --text-normal: #e8f0ed;
+    --text-muted: #b0bdb9;
+    --text-faint: #818f8c;
+    --vs-h1-color: #eef6fa;
+    --vs-h2-color: #82cfff;
+    --vs-h3-color: #a8c4e0;
+    --vs-h4-color: #6ce0cc;
+    --vs-h5-color: #b7c3f2;
+    --vs-bold-color: #8ce4d8;
+    --vs-italic-color: #b5d6f5;
+    --background-modifier-border: rgba(255, 255, 255, 0.17);
+    --background-modifier-border-hover: rgba(255, 255, 255, 0.30);
+}
+:where(.theme-dark).vs-ready-workshop {
+    --vs-bg-base: #141518;
+    --vs-void-base: #0b0c0e;
+    --vs-text-base: #e3e6ea;
+    --vs-muted-base: #9096a0;
+    --vs-accent: #e8632f;
+    --interactive-accent: var(--vs-accent);
+    --color-accent: var(--vs-accent);
+    --text-accent: var(--vs-accent);
+    --interactive-accent-hover: color-mix(in srgb, var(--vs-accent) 84%, white);
+    --text-accent-hover: color-mix(in srgb, var(--vs-accent) 82%, white);
+    --text-on-accent: #0c1411;
+    --vs-veil-opacity: 0.6;
+    --vs-veil-blur: 4px;
+    --vs-sidebar-darken: 26%;
+    --vs-sidebar-opacity: 0.96;
+    --vs-card-opacity: 0.92;
+    --vs-card-gap: 6px;
+    --vs-card-radius: 4px;
+    --text-normal: #e8f0ed;
+    --text-muted: #b0bdb9;
+    --text-faint: #818f8c;
+    --vs-h1-color: #f4f6f7;
+    --vs-h2-color: #d7dde0;
+    --vs-h3-color: #b8c2c7;
+    --vs-h4-color: #9ba6ac;
+    --vs-h5-color: #838e94;
+    --vs-bold-color: #ffffff;
+    --vs-italic-color: #c5cfd4;
+    --background-modifier-border: rgba(255, 255, 255, 0.17);
+    --background-modifier-border-hover: rgba(255, 255, 255, 0.30);
+}
+:where(.theme-dark).vs-ready-black {
+    --vs-bg-base: #050608;
+    --vs-void-base: #000000;
+    --vs-text-base: #e2e9e6;
+    --vs-muted-base: #8e9a95;
+    --vs-accent: #31b991;
+    --interactive-accent: var(--vs-accent);
+    --color-accent: var(--vs-accent);
+    --text-accent: var(--vs-accent);
+    --interactive-accent-hover: color-mix(in srgb, var(--vs-accent) 84%, white);
+    --text-accent-hover: color-mix(in srgb, var(--vs-accent) 82%, white);
+    --text-on-accent: #0c1411;
+    --vs-veil-opacity: 0.42;
+    --vs-veil-blur: 6px;
+    --vs-sidebar-darken: 15%;
+    --vs-sidebar-opacity: 0.86;
+    --vs-card-opacity: 0.74;
+    --vs-card-gap: 10px;
+    --vs-card-radius: 14px;
+    --text-normal: #f7fbf9;
+    --text-muted: #c8d4d0;
+    --text-faint: #98a8a3;
+    --vs-h1-color: #eef6fa;
+    --vs-h2-color: #82cfff;
+    --vs-h3-color: #a8c4e0;
+    --vs-h4-color: #6ce0cc;
+    --vs-h5-color: #b7c3f2;
+    --vs-bold-color: #8ce4d8;
+    --vs-italic-color: #b5d6f5;
+    --background-modifier-border: rgba(128, 138, 148, 0.065);
+    --background-modifier-border-hover: rgba(128, 138, 148, 0.15);
+}
+:where(.theme-light).vs-ready-paper {
+    --vs-accent: #16795a;
+    --interactive-accent: var(--vs-accent);
+    --color-accent: var(--vs-accent);
+    --text-accent: var(--vs-accent);
+    --text-on-accent: #ffffff;
+    --vs-veil-opacity: 0.6;
+    --vs-veil-blur: 6px;
+    --vs-sidebar-darken: 26%;
+    --vs-sidebar-opacity: 0.96;
+    --vs-card-opacity: 0.94;
+    --vs-card-gap: 8px;
+    --vs-card-radius: 12px;
+}
+:where(.theme-light).vs-ready-cool-paper {
+    --vs-bg-base: #f3f6fa;
+    --vs-void-base: #e1e8f0;
+    --vs-accent: #2a6fa8;
+    --interactive-accent: var(--vs-accent);
+    --color-accent: var(--vs-accent);
+    --text-accent: var(--vs-accent);
+    --text-on-accent: #ffffff;
+    --vs-veil-opacity: 0.6;
+    --vs-veil-blur: 6px;
+    --vs-sidebar-darken: 18%;
+    --vs-sidebar-opacity: 0.96;
+    --vs-card-opacity: 0.92;
+    --vs-card-gap: 8px;
+    --vs-card-radius: 10px;
+    --vs-h1-color: #10202e;
+    --vs-h2-color: #195f8c;
+    --vs-h3-color: #365778;
+    --vs-h4-color: #157363;
+    --vs-h5-color: #485499;
+    --vs-bold-color: #136e61;
+    --vs-italic-color: #255785;
+    --background-modifier-border: transparent;
+    --background-modifier-border-hover: color-mix(in srgb, var(--vs-border-mix) 12%, transparent);
+    --vs-active-ring: transparent;
+    --vs-card-edge: transparent;
+}
+:where(.theme-light).vs-ready-warm-paper {
+    --vs-bg-base: #f5efe2;
+    --vs-void-base: #e4ddd0;
+    --vs-text-base: #261f18;
+    --vs-muted-base: #655b4f;
+    --vs-accent: #9e4722;
+    --interactive-accent: var(--vs-accent);
+    --color-accent: var(--vs-accent);
+    --text-accent: var(--vs-accent);
+    --text-on-accent: #ffffff;
+    --vs-veil-opacity: 0.6;
+    --vs-veil-blur: 6px;
+    --vs-sidebar-darken: 26%;
+    --vs-sidebar-opacity: 0.98;
+    --vs-card-opacity: 0.94;
+    --vs-card-gap: 8px;
+    --vs-card-radius: 12px;
+    --text-normal: #131619;
+    --text-muted: #40484f;
+    --text-faint: #677078;
+    --vs-h1-color: #261a12;
+    --vs-h2-color: #9c5210;
+    --vs-h3-color: #a64624;
+    --vs-h4-color: #7d5b2d;
+    --vs-h5-color: #7a4c42;
+    --vs-bold-color: #b83b1d;
+    --vs-italic-color: #945112;
+    --background-modifier-border: rgba(128, 138, 148, 0.065);
+    --background-modifier-border-hover: rgba(128, 138, 148, 0.15);
+}
+/* READY THEMES: end */
+
 /* Border prominence modifiers */
 body.vs-border-crisp.theme-dark {
     --background-modifier-border: rgba(255, 255, 255, 0.17);
@@ -1165,28 +1622,28 @@ body.vs-font-readable {
 }
 
 /* Letters */
-body.vs-type-editorial {
+body:is(.vs-type-editorial, .theme-dark.vs-ready-warm-ink, .theme-dark.vs-ready-indigo, .theme-light.vs-ready-warm-paper) {
     --line-height-normal: 1.68;
 }
-body.vs-type-editorial .inline-title,
-body.vs-type-editorial .markdown-rendered h1,
-body.vs-type-editorial .markdown-rendered h2,
-body.vs-type-editorial .HyperMD-header-1,
-body.vs-type-editorial .HyperMD-header-2 {
+body:is(.vs-type-editorial, .theme-dark.vs-ready-warm-ink, .theme-dark.vs-ready-indigo, .theme-light.vs-ready-warm-paper) .inline-title,
+body:is(.vs-type-editorial, .theme-dark.vs-ready-warm-ink, .theme-dark.vs-ready-indigo, .theme-light.vs-ready-warm-paper) .markdown-rendered h1,
+body:is(.vs-type-editorial, .theme-dark.vs-ready-warm-ink, .theme-dark.vs-ready-indigo, .theme-light.vs-ready-warm-paper) .markdown-rendered h2,
+body:is(.vs-type-editorial, .theme-dark.vs-ready-warm-ink, .theme-dark.vs-ready-indigo, .theme-light.vs-ready-warm-paper) .HyperMD-header-1,
+body:is(.vs-type-editorial, .theme-dark.vs-ready-warm-ink, .theme-dark.vs-ready-indigo, .theme-light.vs-ready-warm-paper) .HyperMD-header-2 {
     font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
     font-weight: 600;
     letter-spacing: -0.01em;
 }
-body.vs-type-technical .view-header-title,
-body.vs-type-technical .metadata-property-key,
-body.vs-type-technical .markdown-rendered h3,
-body.vs-type-technical .HyperMD-header-3,
-body.vs-type-technical .workspace-tab-header {
+body:is(.vs-type-technical, .theme-dark.vs-ready-workshop) .view-header-title,
+body:is(.vs-type-technical, .theme-dark.vs-ready-workshop) .metadata-property-key,
+body:is(.vs-type-technical, .theme-dark.vs-ready-workshop) .markdown-rendered h3,
+body:is(.vs-type-technical, .theme-dark.vs-ready-workshop) .HyperMD-header-3,
+body:is(.vs-type-technical, .theme-dark.vs-ready-workshop) .workspace-tab-header {
     font-family: var(--font-monospace, "Cascadia Code", Consolas, monospace);
     letter-spacing: 0.02em;
 }
-body.vs-type-technical .markdown-rendered h3,
-body.vs-type-technical .HyperMD-header-3 {
+body:is(.vs-type-technical, .theme-dark.vs-ready-workshop) .markdown-rendered h3,
+body:is(.vs-type-technical, .theme-dark.vs-ready-workshop) .HyperMD-header-3 {
     font-size: 0.96em;
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -1267,8 +1724,20 @@ body.vaultscape-on.vs-veil-card :is(.markdown-preview-sizer, .cm-sizer)::before 
     box-shadow: var(--vs-card-shadow), var(--vs-specular);
 }
 
+/* Two ready themes of the Style Settings plugin have a different shade. */
+body.vaultscape-on.theme-dark.vs-ready-frosted.vs-veil-feather :is(.markdown-preview-sizer, .cm-sizer)::before {
+    -webkit-mask-image: none;
+    mask-image: none;
+    border: 1px solid var(--background-modifier-border);
+    box-shadow: var(--vs-card-shadow), var(--vs-specular);
+}
+body.vaultscape-on.theme-dark.vs-ready-workshop.vs-veil-feather :is(.markdown-preview-sizer, .cm-sizer)::before {
+    content: none;
+}
+
 /* Full note pane tint - uniform veil across entire note viewport */
-body.vaultscape-on.vs-veil-pane .workspace-split.mod-root .view-content {
+body.vaultscape-on.vs-veil-pane .workspace-split.mod-root .view-content,
+body.vaultscape-on.theme-dark.vs-ready-workshop.vs-veil-feather .workspace-split.mod-root .view-content {
     /* An image, because the plugin keeps the background colour transparent. */
     background-image: linear-gradient(var(--vs-veil-bg), var(--vs-veil-bg));
     backdrop-filter: blur(var(--vs-veil-blur));
@@ -1694,16 +2163,18 @@ body:not(.vs-active-line-off) .cm-active.cm-line {
 .cm-s-obsidian span.cm-link {
     color: var(--text-accent);
     text-underline-offset: 3px;
-    text-decoration-color: color-mix(in srgb, var(--vs-accent) 40%, transparent);
+    --link-decoration-colour: color-mix(in srgb, var(--vs-accent) 40%, transparent);
+    text-decoration: var(--link-decoration) var(--link-decoration-thickness) var(--link-decoration-colour);
 }
 .markdown-rendered a:hover,
 .markdown-rendered a.internal-link:hover {
+    --link-decoration-colour: var(--text-accent-hover);
     color: var(--text-accent-hover);
-    text-decoration-color: var(--text-accent-hover);
 }
 .markdown-rendered a.internal-link.is-unresolved {
     opacity: 0.62;
-    text-decoration-style: dashed;
+    --link-unresolved-decoration-style: dashed;
+    text-decoration: var(--link-decoration) var(--link-unresolved-decoration-style) var(--link-decoration-thickness) var(--link-decoration-colour);
 }
 
 /* Exact-accent frosted pill tags */
@@ -2659,11 +3130,10 @@ body:not(.vs-phone-panel-wide-off).is-phone {
     --mobile-sidebar-max-width: 100vw;
 }
 
-/* Wide charts (Mermaid) become as wide as the text, not wider. Mermaid writes
-   the width into the chart itself, so this rule needs priority. */
+/* Wide charts (Mermaid) become as wide as the text, not wider. */
 .markdown-rendered .mermaid svg,
 .markdown-source-view .mermaid svg {
-    max-width: 100% !important;
+    max-width: 100%;
     height: auto;
 }
 

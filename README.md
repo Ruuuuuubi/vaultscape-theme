@@ -27,20 +27,21 @@ To update the theme, replace the two files with the new ones.
 
 ## Change it
 
-There are two ways. Use one of them:
+There are two ways, with the same ready themes:
 
-- With the Vaultscape plugin: **Settings > Vaultscape > Theme**.
-- Without it: the Style Settings plugin, under **Vaultscape theme**.
+- **Style Settings plugin.** Install it from **Settings > Community plugins**. Then open **Settings > Style Settings > Vaultscape theme**. Under **Start here**, choose a ready theme. Open a part below to change more: your choice there is stronger than the ready theme.
+- **Vaultscape plugin.** Open **Settings > Vaultscape > Theme**. There you can also see a live picture, save your own themes and share them.
+
+You can have both plugins. While **Change the colours of Obsidian** is on in the Vaultscape plugin, that plugin decides. Switch it off, and your choices in Style Settings come back.
 
 | Part | What you can change |
 |---|---|
+| Start here | Eleven ready themes for dark mode, three for light mode, and the font that is easy to read |
 | Reading | The shade behind the text, the side panels, the boxes and the brightness of the text |
-| Colours | Nine dark pages, three light pages, your own colours, and your own accent colour |
+| Colours | Thirteen dark pages, three light pages, your own colours, and your own accent colour |
 | Cards, borders and glass | Space, round corners, borders, glass, tabs, and the place and size of the icon bar |
 | Text and headings | The letters, the colours of the headings, checkboxes and the width of the text |
 | The window | Space in tables, the status bar and the icons of the side panels |
-
-Under **Text and headings** there is a font that is easy to read, made for people with low vision. It is off at first.
 
 Under **Buttons and small helpers** there are more switches. All of them are on at first, and you can switch off each one:
 
@@ -85,6 +86,10 @@ A callout `[!nav]` shows its links as one quiet row.
 ## Privacy
 
 The theme is one CSS file. It loads nothing from the network.
+
+## Help
+
+[Report a fault or suggest a change](https://github.com/Ruuuuuubi/vaultscape-theme/issues/new). To help with the theme, read [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 
